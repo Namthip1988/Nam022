@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Bonus Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>ระบบคำนวณรายได้พิเศษพนักงาน</h1>
+            <p>Employee Bonus Calculator</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Form Section -->
+            <section class="glass-card form-section">
+                <h2>ลงทะเบียนพนักงาน</h2>
+                <form id="employeeForm">
+                    <div class="input-group">
+                        <label for="empId">รหัสพนักงาน</label>
+                        <input type="text" id="empId" placeholder="เช่น EMP001" required>
+                    </div>
+                    
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="firstName">ชื่อ</label>
+                            <input type="text" id="firstName" placeholder="ชื่อจริง" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="lastName">นามสกุล</label>
+                            <input type="text" id="lastName" placeholder="นามสกุล" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>ประเภทการจ้างงาน</label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="empType" value="fulltime" checked>
+                                <span class="radio-content">
+                                    <span class="icon">💼</span>
+                                    <span>พนักงานประจำ</span>
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="empType" value="parttime">
+                                <span class="radio-content">
+                                    <span class="icon">⏱️</span>
+                                    <span>พาร์ทไทม์</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label id="incomeLabel" for="baseIncome">เงินเดือน (บาท)</label>
+                        <input type="number" id="baseIncome" placeholder="ระบุจำนวนเงิน" required min="1">
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span>บันทึกและคำนวณ</span>
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="20" height="20">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Dashboard Section -->
+            <section class="dashboard-section">
+                <!-- Summary Card -->
+                <div class="glass-card summary-card fade-in">
+                    <div class="summary-icon">💰</div>
+                    <div class="summary-content">
+                        <h3>รวมรายได้พิเศษทั้งหมด</h3>
+                        <div class="total-amount">
+                            <span id="totalBonus">0.00</span>
+                            <span class="currency">฿</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Card -->
+                <div class="glass-card table-card">
+                    <h2>รายชื่อพนักงาน</h2>
+                    <div class="table-responsive">
+                        <table id="employeeTable">
+                            <thead>
+                                <tr>
+                                    <th>รหัส</th>
+                                    <th>ชื่อ-สกุล</th>
+                                    <th>ประเภท</th>
+                                    <th>ฐานรายได้ (฿)</th>
+                                    <th>รายได้พิเศษ (฿)</th>
+                                    <th>จัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <!-- Data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="emptyState" class="empty-state">
+                        <span class="empty-icon">📝</span>
+                        <p>ยังไม่มีข้อมูลพนักงาน<br>กรุณาลงทะเบียนพนักงานใหม่</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
